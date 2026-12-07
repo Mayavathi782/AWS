@@ -1,0 +1,32 @@
+# ==============================================================================
+# ~/.ssh/config (Example Configuration for EWB AWS VPC Peering Lab)
+#
+# Instructions:
+# 1. Keep ewb-lab.pem ONLY on your local computer (never copy it to EC2).
+# 2. Set permissions: chmod 400 ~/.ssh/ewb-lab.pem
+# 3. Replace BASTION_PUBLIC_IP below with your actual ewb-bastion Public IPv4.
+# 4. Run all SSH commands from your local machine (WSL Ubuntu / macOS / Linux):
+#      ssh ewb-bastion
+#      ssh ewb-app-a
+#      ssh ewb-app-b
+# ==============================================================================
+
+Host ewb-bastion
+    HostName BASTION_PUBLIC_IP
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+
+Host ewb-app-a
+    HostName 10.10.2.10
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+    ProxyJump ewb-bastion
+
+Host ewb-app-b
+    HostName 10.20.1.10
+    User ec2-user
+    IdentityFile ~/.ssh/ewb-lab.pem
+    IdentitiesOnly yes
+    ProxyJump ewb-bastion

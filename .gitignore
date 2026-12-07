@@ -1,0 +1,37 @@
+# ==============================================================================
+# .gitignore for EWB-AWS-VPC-PEERING
+# Strictly prevents accidental commit of SSH keys, AWS credentials, or secrets.
+# ==============================================================================
+
+# Private SSH Keys & Local SSH Config
+*.pem
+*.ppk
+*.key
+id_rsa*
+id_ed25519*
+.ssh/
+ssh/config
+
+# AWS Credentials & Session Files
+.aws/
+credentials
+*aws-credentials*
+*session-token*
+*access-keys*
+
+# Environment & Local Variable Files
+.env
+.env.*
+*.env
+
+# Temporary, Cache & OS Files
+__pycache__/
+*.py[cod]
+*.tmp
+*.temp
+*.log
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
